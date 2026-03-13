@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=2.0">
+<title>Forma & Función — Manual v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:  #FF4D00;
+    --black:   #0A0A0A;
+    --ivory:   #F0EDE6;
+    --white:   #FFFFFF;
+    --gray:    #7A7A7A;
+    --dim:     #1A1A1A;
+    --r: 14px;
+    --f: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--f);
+    background: var(--black);
+    color: var(--white);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 40px 100px;
+  }
+
+  .sec {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: #333;
+    margin: 72px 0 24px; padding-bottom: 12px;
+    border-bottom: 1px solid #1A1A1A;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sn { color: var(--orange); }
+
+  /* HEADER */
+  .hdr { margin-bottom: 96px; }
+  .hdr-eye { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #333; font-weight: 400; margin-bottom: 32px; }
+  .hdr-title { font-weight: 900; font-size: 100px; line-height: 0.88; letter-spacing: -4px; text-transform: uppercase; color: var(--white); }
+  .hdr-title span { color: var(--orange); }
+  .hdr-line { width: 48px; height: 3px; background: var(--orange); margin: 32px 0; }
+  .hdr-sub { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #333; font-weight: 400; }
+
+  /* PALETTE */
+  .pal { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .sw { border-radius: var(--r); overflow: hidden; }
+  .sw-c { height: 100px; }
+  .sw-i { padding: 12px 14px; background: #111; }
+  .sw-h { font-weight: 700; font-size: 13px; letter-spacing: 1px; color: var(--white); }
+  .sw-n { font-size: 11px; color: var(--gray); margin-top: 3px; }
+  .sw-r { font-size: 10px; color: #333; margin-top: 2px; }
+
+  /* TYPE */
+  .ts { background: #111; border-radius: var(--r); overflow: hidden; }
+  .tr {
+    display: grid; grid-template-columns: 56px 1fr 160px;
+    align-items: center; padding: 22px 32px; gap: 24px;
+    border-bottom: 1px solid #1A1A1A;
+  }
+  .tr:last-child { border-bottom: none; }
+  .tw { font-size: 11px; color: #333; font-weight: 400; letter-spacing: 1px; }
+  .tu { font-size: 10px; color: #333; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* POSTERS */
+  .pg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .poster { border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-height: 360px; }
+  .pm { flex: 1; padding: 36px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pf { padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* SLIDES */
+  .sg { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+  .slide { aspect-ratio: 1/1; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; overflow: hidden; }
+  .se { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+  .sb { font-weight: 900; line-height: 0.88; letter-spacing: -1px; text-transform: uppercase; margin-top: auto; }
+  .sc { font-size: 9px; font-weight: 400; line-height: 1.5; margin-top: 8px; }
+  .sa { font-size: 8px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+
+  /* RULES */
+  .rg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .rc { background: #111; border-radius: var(--r); padding: 24px; }
+  .rn { font-weight: 900; font-size: 40px; color: var(--orange); line-height: 1; margin-bottom: 10px; }
+  .rt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .rb { font-size: 12px; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+  /* PROMPT */
+  .prompt { background: #111; border-radius: var(--r); padding: 40px; border: 1px solid #1A1A1A; }
+  .ph { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); font-weight: 700; margin-bottom: 24px; }
+  .pt { font-size: 14px; color: #555; line-height: 2; font-weight: 300; white-space: pre-wrap; }
+  .hl { color: var(--orange); font-weight: 700; }
+
+  /* FOOTER */
+  .foot { margin-top: 80px; padding-top: 24px; border-top: 1px solid #1A1A1A; display: flex; justify-content: space-between; align-items: center; }
+  .fb { font-weight: 900; font-size: 20px; text-transform: uppercase; letter-spacing: -0.5px; }
+  .fm { font-size: 11px; color: #333; font-weight: 400; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-eye">Manual de Marca — v6.0</div>
+  <div class="hdr-title">FORMA<br>&amp; <span>FUNCIÓN</span></div>
+  <div class="hdr-line"></div>
+  <div class="hdr-sub">Design Stories · Inter 900 · Naranja · Marfil</div>
+</div>
+
+<!-- 01 IDENTIDAD -->
+<div class="sec"><span class="sn">01</span> Identidad — 3 variantes</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+
+  <div style="background:#FF4D00;border-radius:var(--r);padding:36px 28px;display:flex;flex-direction:column;min-height:220px;justify-content:space-between">
+    <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(0,0,0,0.35);font-weight:500">Principal</div>
+    <div>
+      <div style="font-weight:900;font-size:34px;line-height:0.9;letter-spacing:-1px;text-transform:uppercase;color:#111">FORMA<br>&amp;<br>FUNCIÓN</div>
+      <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(0,0,0,0.35);margin-top:12px">Design Stories</div>
+    </div>
+  </div>
+
+  <div style="background:#0A0A0A;border:1px solid #1A1A1A;border-radius:var(--r);padding:36px 28px;display:flex;flex-direction:column;min-height:220px;justify-content:space-between">
+    <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#2A2A2A;font-weight:500">Oscura</div>
+    <div>
+      <div style="font-weight:900;font-size:34px;line-height:0.9;letter-spacing:-1px;text-transform:uppercase;color:#fff">FORMA<br>&amp;<br>FUNCIÓN</div>
+      <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#2A2A2A;margin-top:12px">Design Stories</div>
+    </div>
+  </div>
+
+  <div style="background:#F0EDE6;border-radius:var(--r);padding:36px 28px;display:flex;flex-direction:column;min-height:220px;justify-content:space-between">
+    <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#aaa;font-weight:500">Marfil</div>
+    <div>
+      <div style="font-weight:900;font-size:34px;line-height:0.9;letter-spacing:-1px;text-transform:uppercase;color:#111">FORMA<br>&amp;<br><span style="color:#FF4D00">FUNCIÓN</span></div>
+      <div style="font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin-top:12px">Design Stories</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 02 PALETA -->
+<div class="sec"><span class="sn">02</span> Paleta — 4 colores, sin verde</div>
+<div class="pal">
+  <div class="sw">
+    <div class="sw-c" style="background:#FF4D00"></div>
+    <div class="sw-i">
+      <div class="sw-h">#FF4D00</div>
+      <div class="sw-n">Naranja eléctrico</div>
+      <div class="sw-r">Primario · identidad · acento</div>
+    </div>
+  </div>
+  <div class="sw">
+    <div class="sw-c" style="background:#0A0A0A;border:1px solid #1A1A1A"></div>
+    <div class="sw-i">
+      <div class="sw-h">#0A0A0A</div>
+      <div class="sw-n">Negro profundo</div>
+      <div class="sw-r">Fondo principal · contraste</div>
+    </div>
+  </div>
+  <div class="sw">
+    <div class="sw-c" style="background:#F0EDE6;border:1px solid #ddd"></div>
+    <div class="sw-i">
+      <div class="sw-h">#F0EDE6</div>
+      <div class="sw-n">Marfil cálido</div>
+      <div class="sw-r">Canvas neutro · respiro</div>
+    </div>
+  </div>
+  <div class="sw">
+    <div class="sw-c" style="background:#FFFFFF;border:1px solid #ddd"></div>
+    <div class="sw-i">
+      <div class="sw-h">#FFFFFF</div>
+      <div class="sw-n">Blanco puro</div>
+      <div class="sw-r">Texto sobre negro · cards</div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 TIPOGRAFÍA -->
+<div class="sec"><span class="sn">03</span> Tipografía — Inter · una familia</div>
+
+<div style="background:#111;border-radius:var(--r);padding:18px 28px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">
+  <div style="font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:-0.5px">Inter — una sola familia</div>
+  <div style="font-size:12px;color:#333;letter-spacing:1px">Gratis · Google Fonts · Nativa en Figma</div>
+</div>
+
+<div class="ts">
+  <div class="tr">
+    <div class="tw">900</div>
+    <div style="font-weight:900;font-size:72px;line-height:0.88;color:#fff;letter-spacing:-4px;text-transform:uppercase">RAMS<span style="color:#FF4D00">.</span></div>
+    <div class="tu">Display · portadas</div>
+  </div>
+  <div class="tr" style="background:#0D0D0D">
+    <div class="tw">900</div>
+    <div style="font-weight:900;font-size:42px;line-height:0.9;color:#fff;letter-spacing:-2px;text-transform:uppercase">FORMA &amp; FUNCIÓN</div>
+    <div class="tu">Títulos grandes</div>
+  </div>
+  <div class="tr">
+    <div class="tw">700</div>
+    <div style="font-weight:700;font-size:24px;line-height:1.1;color:#fff;text-transform:uppercase;letter-spacing:-0.5px">El problema del ruido visual</div>
+    <div class="tu">Subtítulos</div>
+  </div>
+  <div class="tr" style="background:#0D0D0D">
+    <div class="tw">400</div>
+    <div style="font-weight:400;font-size:16px;line-height:1.75;color:var(--gray);max-width:440px">El diseño honesto no hace un producto parecer más innovador de lo que realmente es. Rams entendió que el mejor diseño es invisible.</div>
+    <div class="tu">Cuerpo · lectura</div>
+  </div>
+  <div class="tr">
+    <div class="tw">300i</div>
+    <div style="font-weight:300;font-style:italic;font-size:20px;line-height:1.4;color:var(--gray)">"Less, but better." — Dieter Rams</div>
+    <div class="tu">Citas · frases</div>
+  </div>
+  <div class="tr" style="background:#0D0D0D">
+    <div class="tw">500</div>
+    <div style="font-weight:500;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#333">Diseño Industrial · Publicación 001 · 2024</div>
+    <div class="tu">Etiquetas · meta</div>
+  </div>
+</div>
+
+<!-- 04 POSTERS -->
+<div class="sec"><span class="sn">04</span> Poster mockups</div>
+<div class="pg">
+
+  <div class="poster">
+    <div class="pm" style="background:#FF4D00">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(0,0,0,0.35);font-weight:500">Industrial · 001</div>
+      <div>
+        <div style="font-weight:900;font-size:80px;line-height:0.85;color:#111;letter-spacing:-4px;text-transform:uppercase">DIETER<br>RAMS</div>
+        <div style="font-weight:400;font-size:14px;color:rgba(0,0,0,0.45);margin-top:16px;line-height:1.65">El hombre que le enseñó a los objetos a callar.</div>
+      </div>
+    </div>
+    <div class="pf" style="background:#FF4D00;border-top:1px solid rgba(0,0,0,0.1)">
+      <div style="font-size:10px;color:rgba(0,0,0,0.35);letter-spacing:2px;text-transform:uppercase;font-weight:500">Forma &amp; Función</div>
+      <div style="font-size:14px;color:rgba(0,0,0,0.4);font-weight:700">→</div>
+    </div>
+  </div>
+
+  <div class="poster">
+    <div class="pm" style="background:#0A0A0A;border:1px solid #1A1A1A">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#2A2A2A;font-weight:500">El problema</div>
+      <div>
+        <div style="font-weight:900;font-size:64px;line-height:0.88;color:#fff;letter-spacing:-3px;text-transform:uppercase">LOS<br>OBJETOS<br>GRITABAN</div>
+        <div style="font-weight:400;font-size:14px;color:var(--gray);margin-top:16px;line-height:1.65">Los 60s. Cada producto competía por tu atención con más botones, más colores, más todo.</div>
+      </div>
+    </div>
+    <div class="pf" style="background:#0A0A0A;border-top:1px solid #1A1A1A">
+      <div style="font-size:10px;color:#2A2A2A;letter-spacing:2px;text-transform:uppercase;font-weight:500">Forma &amp; Función</div>
+      <div style="font-size:14px;color:#FF4D00;font-weight:700">→</div>
+    </div>
+  </div>
+
+  <div class="poster">
+    <div class="pm" style="background:#F0EDE6">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#bbb;font-weight:500">Referentes</div>
+      <div style="font-weight:900;font-size:46px;line-height:0.88;color:#111;letter-spacing:-2px;text-transform:uppercase;margin-top:auto">
+        RAMS<br>SACHS<br>HATFIELD<br>ABLOH<br>PAVEL
+      </div>
+    </div>
+    <div class="pf" style="background:#F0EDE6;border-top:1px solid rgba(0,0,0,0.06)">
+      <div style="font-size:10px;color:#bbb;letter-spacing:2px;text-transform:uppercase;font-weight:500">Forma &amp; Función</div>
+      <div style="font-size:14px;color:#FF4D00;font-weight:700">→</div>
+    </div>
+  </div>
+
+  <div class="poster">
+    <div class="pm" style="background:#FF4D00">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(0,0,0,0.35);font-weight:500">La solución</div>
+      <div>
+        <div style="font-weight:900;font-size:100px;line-height:0.85;color:#111;letter-spacing:-6px">10</div>
+        <div style="font-weight:700;font-size:18px;color:#111;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px">Principios del<br>buen diseño</div>
+        <div style="font-weight:300;font-size:14px;color:rgba(0,0,0,0.45);margin-top:12px;line-height:1.65">Que redefinieron para siempre qué significa diseñar bien.</div>
+      </div>
+    </div>
+    <div class="pf" style="background:#FF4D00;border-top:1px solid rgba(0,0,0,0.1)">
+      <div style="font-size:10px;color:rgba(0,0,0,0.35);letter-spacing:2px;text-transform:uppercase;font-weight:500">Forma &amp; Función</div>
+      <div style="font-size:14px;color:rgba(0,0,0,0.4);font-weight:700">→</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 05 CARRUSEL -->
+<div class="sec"><span class="sn">05</span> Carrusel — ritmo de 5 slides</div>
+<div class="sg">
+
+  <div class="slide" style="background:#FF4D00">
+    <div class="se" style="color:rgba(0,0,0,0.35)">Industrial · 001</div>
+    <div class="sb" style="font-size:30px;color:#111">DIETER<br>RAMS</div>
+    <div class="sa" style="color:rgba(0,0,0,0.35)">Swipe →</div>
+  </div>
+
+  <div class="slide" style="background:#0A0A0A;border:1px solid #1A1A1A">
+    <div class="se" style="color:#FF4D00">El problema</div>
+    <div class="sb" style="font-size:22px;color:#fff">LOS<br>OBJETOS<br>GRITABAN</div>
+  </div>
+
+  <div class="slide" style="background:#F0EDE6">
+    <div class="se" style="color:#bbb">La mente</div>
+    <div style="margin-top:auto;font-weight:300;font-style:italic;font-size:13px;color:#111;line-height:1.45">"Less,<br>but<br>better."</div>
+    <div style="font-size:8px;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-top:8px">— Rams</div>
+  </div>
+
+  <div class="slide" style="background:#FF4D00">
+    <div class="se" style="color:rgba(0,0,0,0.35)">La solución</div>
+    <div class="sb" style="font-size:56px;color:#111;line-height:0.85">10</div>
+    <div class="sc" style="color:rgba(0,0,0,0.45)">Principios que cambiaron el diseño.</div>
+  </div>
+
+  <div class="slide" style="background:#0A0A0A;border:1px solid #1A1A1A">
+    <div class="se" style="color:#333">El aprendizaje</div>
+    <div class="sb" style="font-size:20px;color:#fff;line-height:0.92">¿QUÉ NOS<br>LLEVA<br>HOY?</div>
+    <div class="sa" style="color:#FF4D00">Guarda ↗</div>
+  </div>
+
+</div>
+
+<!-- 06 REGLAS -->
+<div class="sec"><span class="sn">06</span> Reglas del sistema</div>
+<div class="rg">
+  <div class="rc">
+    <div class="rn">01</div>
+    <div class="rt">Solo naranja como color</div>
+    <div class="rb">Sin verde, sin azul. El naranja eléctrico es el único color de acento. Negro, marfil y blanco hacen el resto.</div>
+  </div>
+  <div class="rc">
+    <div class="rn">02</div>
+    <div class="rt">Inter 900 para títulos</div>
+    <div class="rb">Uppercase, tracking negativo agresivo. Pesado y moderno — no vintage, no editorial, no condensed.</div>
+  </div>
+  <div class="rc">
+    <div class="rn">03</div>
+    <div class="rt">Inter 400 para lectura</div>
+    <div class="rb">Cuerpo ligero y cómodo. Line-height 1.7 mínimo. Fácil de leer en pantalla de celular sin esfuerzo.</div>
+  </div>
+  <div class="rc">
+    <div class="rn">04</div>
+    <div class="rt">Fondos rotan en 3</div>
+    <div class="rb">Naranja → Negro → Marfil → Naranja → Negro. El ritmo de color entre slides es tan importante como el texto.</div>
+  </div>
+  <div class="rc">
+    <div class="rn">05</div>
+    <div class="rt">Una idea por slide</div>
+    <div class="rb">Título grande, máximo 2 líneas de cuerpo. Espacio generoso. El silencio visual comunica tanto como el texto.</div>
+  </div>
+  <div class="rc">
+    <div class="rn">06</div>
+    <div class="rt">Exportar @2x siempre</div>
+    <div class="rb">2160×2160px mínimo para retina. El tracking negativo de Inter 900 necesita alta resolución para verse nítido.</div>
+  </div>
+</div>
+
+<!-- 07 PROMPT -->
+<div class="sec"><span class="sn">07</span> Prompt maestro del agente</div>
+<div class="prompt">
+  <div class="ph">Copiar y pegar al inicio de cada sesión con Claude</div>
+  <div class="pt">Eres mi agente creativo para <span class="hl">"Forma & Función"</span>.
+
+<span class="hl">IDENTIDAD:</span> Blog y redes sobre diseño industrial, moda funcional
+y arquitectura. Foco en mentes que resolvieron problemas reales.
+
+<span class="hl">REFERENTES:</span> Tom Sachs, Dieter Rams, Tinker Hatfield,
+Virgil Abloh, Andreas Pavel.
+
+<span class="hl">SISTEMA VISUAL:</span>
+- Fuente única: Inter · 900 uppercase tracking neg. para títulos
+- Cuerpo: Inter 400 · line-height 1.7 · legible y ligero
+- Citas: Inter 300 italic
+- Etiquetas: Inter 500 · uppercase · letter-spacing 3px
+- Paleta: <span class="hl">#FF4D00</span> naranja · #0A0A0A negro · #F0EDE6 marfil · #FFF blanco
+- Sin colores adicionales — solo naranja como acento
+- Fondos rotan: Naranja → Negro → Marfil → Naranja → Negro
+
+<span class="hl">ARCO EDITORIAL:</span>
+① El problema que nadie veía
+② La mente que lo atacó
+③ La solución — el objeto, el edificio, el producto
+④ Qué nos enseña hoy
+
+<span class="hl">OUTPUTS:</span>
+POST: 400–600 palabras · conversacional · primera persona plural
+CARRUSEL: 5 slides · Cover / Problema / Mente / Solución / Aprendizaje
+CAPTION: corta / media / larga con CTA</div>
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="fb">FORMA &amp; <span style="color:var(--orange)">FUNCIÓN</span></div>
+  <div class="fm">Manual v6.0 · Inter 900 · Naranja + Negro + Marfil</div>
+</div>
+
+</body>
+</html>
